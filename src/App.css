@@ -1,38 +1,174 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  background-color: #0a0f14;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.team-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+}
+
+.team-title {
+  font-family: 'Beaufort for LOL', serif;
+  color: #e6e6e6;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px rgba(0, 200, 200, 0.6);
+  font-weight: 600;
+}
+
+.app-container {
+  min-height: 100vh;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.team-container {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  border-radius: 6px;
+  width: 450px;
+}
+
+.champ-slot {
+  height: 100px;
+  margin: 5px 0;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  position: relative !important;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.champ-slot:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #C8AA6e;;
 }
 
-@keyframes App-logo-spin {
+.slot-text {
+  color: #e6e6e6;
+  font-family: 'Beaufort for LOL', serif;
+  font-size: 1.2rem;
+  transition: color 0.2s ease, font-size 0.2s ease;
+  pointer-events: none;
+}
+
+.champ-slot:hover .slot-text {
+  color: #C8AA6e;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.role-button {
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  padding: 6px 12px;
+  background: rgba(4, 36, 36, 0.2);
+  border: 1px solid #C8AA6e;
+  border-radius: 4px;
+  color: #e6e6e6;
+  font-family: 'Beaufort for LOL', serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.champ-slot:hover .role-button {
+  display: inline-block;
+}
+
+.role-button:hover {
+  box-shadow: 0 0 6px #C8AA6e;
+  color: #C8AA6e;
+}
+
+.role-menu {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9999;
+
+  background: rgba(5, 10, 15, 0.95);
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #C8AA6e;
+  box-shadow: 0 0 12px rgba(200, 170, 110, 0.5);
+
+  opacity: 0;
+  animation: fadeInScale 0.2s ease-out forwards;
+}
+
+.role-option {
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #e6e6e6;
+  font-family: 'Beaufort for LOL', serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-option:hover {
+  border-color: #C8AA6e;
+  color: #C8AA6e;
+  transform: translateX(4px);
+}
+
+.reset-container {
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  padding-left: 20px;
+}
+
+.reset-button {
+  padding: 6px 14px;
+  background: rgba(20, 20, 20, 0.7);
+  border: 1px solid #C8AA6e;
+  border-radius: 4px;
+  color: #e6e6e6;
+  font-family: 'Beaufort for LOL', serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-button:hover {
+  color: #C8AA6e;
+  box-shadow: 0 0 6px #C8AA6e;
+  transform: translateX(4px);
+}
+
+/* Fade-in animation */
+@keyframes fadeInScale {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-50%) scale(0.95);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
   }
 }

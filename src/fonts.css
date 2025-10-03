@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'Beaufort for LOL';
+  src: url('./assets/fonts/BeaufortforLOL-Bold.woff2') format('woff2'),
+       url('./assets/fonts/BeaufortforLOL-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Beaufort for LOL';
+  src: url('./assets/fonts/BeaufortforLOL-Regular.woff2') format('woff2'),
+       url('./assets/fonts/BeaufortforLOL-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
